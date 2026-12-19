@@ -30,10 +30,9 @@ def crear_app(config=None):
     Path(app.config["UPLOAD_FOLDER"]).mkdir(parents=True, exist_ok=True)
     mysql.init_app(app)
 
-    # Los módulos CRUD se registrarán aquí.
-    @app.get("/")
-    def inicio():
-        return "Servidor de la heladería funcionando."
+    # Rutas de consulta y registro.
+    from logica.index import consulta
+    app.register_blueprint(consulta)
 
     @app.errorhandler(413)
     def archivo_demasiado_grande(error):

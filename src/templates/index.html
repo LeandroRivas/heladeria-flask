@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de helados</title>
+</head>
+<body>
+    <header>
+        <h1>Gestión de helados</h1>
+        <nav><a href="/crear">Registrar nuevo helado</a></nav>
+    </header>
+    <main>
+        {% if heladitos %}
+            {% for h in heladitos %}
+            <article>
+                <h2>{{ h.nombre }}</h2>
+                <img src="{{ url_for('static', filename='upload/' ~ h.imagen) }}"
+                     alt="{{ h.nombre }}" width="200" loading="lazy">
+                <dl>
+                    <dt>Sabor</dt><dd>{{ h.sabor }}</dd>
+                    <dt>Presentación</dt><dd>{{ h.presentacion or 'Sin especificar' }}</dd>
+                    <dt>Precio</dt><dd>{{ "$%.2f"|format(h.precio) }}</dd>
+                    <dt>Stock</dt><dd>{{ h.stock }}</dd>
+                    <dt>Estado</dt><dd>{{ 'Disponible' if h.disponible else 'No disponible' }}</dd>
+                    <dt>Registro</dt><dd>{{ h.registro_helado }}</dd>
+                </dl>
+            </article>
+            {% endfor %}
+        {% else %}
+            <p>No hay helados registrados.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

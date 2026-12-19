@@ -1,0 +1,17 @@
+# Credenciales y entorno virtual
+.env
+dependencias/
+.venv/
+venv/
+
+# Archivos generados por Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Imágenes cargadas durante la ejecución
+src/static/upload/*
+!src/static/upload/.gitkeep
+
+# Configuración local
+.vscode/

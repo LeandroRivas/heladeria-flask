@@ -1,0 +1,49 @@
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+from flask import Flask
+
+from conexion import mysql
+
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
+
+
+def crear_app(config=None):
+    app = Flask(__name__)
+
+    # Los datos de conexión se leen del entorno, no del código.
+    app.config.from_mapping(
+        MYSQL_HOST=os.getenv("servidor", "localhost"),
+        MYSQL_USER=os.getenv("usuario", "heladeria_app"),
+        MYSQL_PASSWORD=os.getenv("password", ""),
+        MYSQL_DB=os.getenv("database", "heladeria"),
+        MYSQL_CURSORCLASS=os.getenv("resultado", "DictCursor"),
+        UPLOAD_FOLDER=str(BASE_DIR / "static" / "upload"),
+        MAX_CONTENT_LENGTH=5 * 1024 * 1024,
+    )
+
+    if config:
+        app.config.update(config)
+
+    Path(app.config["UPLOAD_FOLDER"]).mkdir(parents=True, exist_ok=True)
+    mysql.init_app(app)
+
+    # Los módulos CRUD se registrarán aquí.
+    @app.get("/")
+    def inicio():
+        return "Servidor de la heladería funcionando."
+
+    @app.errorhandler(413)
+    def archivo_demasiado_grande(error):
+        return "La solicitud supera el límite de 5 MB.", 413
+
+    return app
+
+
+app = crear_app()
+
+if __name__ == "__main__":
+    # Servidor de desarrollo local.
+    app.run()

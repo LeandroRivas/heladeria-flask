@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrar helado</title>
+</head>
+<body>
+    <header>
+        <h1>Registrar helado</h1>
+        <nav><a href="{{ url_for('consulta.index') }}">Volver al listado</a></nav>
+    </header>
+    <main>
+        {% if error %}
+        <p role="alert">{{ error }}</p>
+        {% endif %}
+        <form action="{{ url_for('registro.crear') }}" method="post" enctype="multipart/form-data">
+            <p>
+                <label for="nombre">Nombre</label>
+                <input type="text" name="nombre" id="nombre" maxlength="80" required
+                       value="{{ datos.get('nombre', '') }}">
+            </p>
+            <p>
+                <label for="sabor">Sabor</label>
+                <input type="text" name="sabor" id="sabor" maxlength="30" required
+                       value="{{ datos.get('sabor', '') }}">
+            </p>
+            <p>
+                <label for="presentacion">Presentación</label>
+                <input type="text" name="presentacion" id="presentacion" maxlength="20"
+                       value="{{ datos.get('presentacion', '') }}">
+            </p>
+            <p>
+                <label for="precio">Precio ($)</label>
+                <input type="number" name="precio" id="precio" min="0.01" max="99999999.99"
+                       step="0.01" required value="{{ datos.get('precio', '') }}">
+            </p>
+            <p>
+                <label for="stock">Stock</label>
+                <input type="number" name="stock" id="stock" min="0" max="2147483647"
+                       step="1" required value="{{ datos.get('stock', '') }}">
+            </p>
+            <p>
+                <label for="imagen">Imagen (JPG, PNG o WebP)</label>
+                <input type="file" name="imagen" id="imagen"
+                       accept="image/jpeg,image/png,image/webp" required>
+            </p>
+            <fieldset>
+                <legend>Disponibilidad</legend>
+                <label><input type="radio" name="disponible" value="1" required
+                    {% if datos.get('disponible', '1') == '1' %}checked{% endif %}> Disponible</label>
+                <label><input type="radio" name="disponible" value="0"
+                    {% if datos.get('disponible') == '0' %}checked{% endif %}> No disponible</label>
+            </fieldset>
+            <p><button type="submit">Guardar helado</button></p>
+        </form>
+    </main>
+</body>
+</html>

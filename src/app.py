@@ -33,6 +33,8 @@ def crear_app(config=None):
     # Rutas de consulta y registro.
     from logica.index import consulta
     app.register_blueprint(consulta)
+    from logica.crear import registro
+    app.register_blueprint(registro)
 
     @app.errorhandler(413)
     def archivo_demasiado_grande(error):

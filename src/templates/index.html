@@ -8,7 +8,7 @@
 <body>
     <header>
         <h1>Gestión de helados</h1>
-        <nav><a href="/crear">Registrar nuevo helado</a></nav>
+        <nav><a href="{{ url_for('registro.crear') }}">Registrar nuevo helado</a></nav>
     </header>
     <main>
         {% if heladitos %}

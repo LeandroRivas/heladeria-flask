@@ -35,7 +35,11 @@ def crear_app(config=None):
     app.register_blueprint(consulta)
     from logica.crear import registro
     app.register_blueprint(registro)
-
+    from logica.editar import edicion
+    app.register_blueprint(edicion)
+    from logica.eliminar import eliminacion
+    app.register_blueprint(eliminacion)
+    
     @app.errorhandler(413)
     def archivo_demasiado_grande(error):
         return "La solicitud supera el límite de 5 MB.", 413

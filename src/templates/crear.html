@@ -4,56 +4,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Registrar helado</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <header>
-        <h1>Registrar helado</h1>
-        <nav><a href="{{ url_for('consulta.index') }}">Volver al listado</a></nav>
-    </header>
-    <main>
-        {% if error %}
-        <p role="alert">{{ error }}</p>
-        {% endif %}
-        <form action="{{ url_for('registro.crear') }}" method="post" enctype="multipart/form-data">
-            <p>
-                <label for="nombre">Nombre</label>
-                <input type="text" name="nombre" id="nombre" maxlength="80" required
-                       value="{{ datos.get('nombre', '') }}">
-            </p>
-            <p>
-                <label for="sabor">Sabor</label>
-                <input type="text" name="sabor" id="sabor" maxlength="30" required
-                       value="{{ datos.get('sabor', '') }}">
-            </p>
-            <p>
-                <label for="presentacion">Presentación</label>
-                <input type="text" name="presentacion" id="presentacion" maxlength="20"
-                       value="{{ datos.get('presentacion', '') }}">
-            </p>
-            <p>
-                <label for="precio">Precio ($)</label>
-                <input type="number" name="precio" id="precio" min="0.01" max="99999999.99"
-                       step="0.01" required value="{{ datos.get('precio', '') }}">
-            </p>
-            <p>
-                <label for="stock">Stock</label>
-                <input type="number" name="stock" id="stock" min="0" max="2147483647"
-                       step="1" required value="{{ datos.get('stock', '') }}">
-            </p>
-            <p>
-                <label for="imagen">Imagen (JPG, PNG o WebP)</label>
-                <input type="file" name="imagen" id="imagen"
-                       accept="image/jpeg,image/png,image/webp" required>
-            </p>
-            <fieldset>
-                <legend>Disponibilidad</legend>
-                <label><input type="radio" name="disponible" value="1" required
-                    {% if datos.get('disponible', '1') == '1' %}checked{% endif %}> Disponible</label>
-                <label><input type="radio" name="disponible" value="0"
-                    {% if datos.get('disponible') == '0' %}checked{% endif %}> No disponible</label>
-            </fieldset>
-            <p><button type="submit">Guardar helado</button></p>
-        </form>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container gap-2">
+            <a class="navbar-brand" href="{{ url_for('consulta.index') }}">Gestión de helados</a>
+            <a class="btn btn-outline-light btn-sm" href="{{ url_for('consulta.index') }}">Volver al listado</a>
+        </div>
+    </nav>
+
+    <main class="container py-2 pb-5" style="max-width: 720px;">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4 p-md-5">
+                <h1 class="h3 mb-4">Registrar helado</h1>
+
+                {% if error %}
+                <div class="alert alert-danger" role="alert">{{ error }}</div>
+                {% endif %}
+
+                <form action="{{ url_for('registro.crear') }}" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label fw-semibold">Nombre</label>
+                        <input type="text" class="form-control" name="nombre" id="nombre" maxlength="80" required
+                               placeholder="Ej. Helado de fresa" value="{{ datos.get('nombre', '') }}">
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="sabor" class="form-label fw-semibold">Sabor</label>
+                            <input type="text" class="form-control" name="sabor" id="sabor" maxlength="30" required
+                                   placeholder="Ej. Fresa" value="{{ datos.get('sabor', '') }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="presentacion" class="form-label fw-semibold">Presentación <span class="text-secondary fw-normal">(opcional)</span></label>
+                            <input type="text" class="form-control" name="presentacion" id="presentacion" maxlength="20"
+                                   placeholder="Ej. Cono" value="{{ datos.get('presentacion', '') }}">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="precio" class="form-label fw-semibold">Precio ($)</label>
+                            <div class="input-group">
+                                <span class="input-group-text" aria-hidden="true">$</span>
+                                <input type="number" class="form-control" name="precio" id="precio" min="0.01" max="99999999.99"
+                                       step="0.01" required placeholder="Ej. 1.50" value="{{ datos.get('precio', '') }}">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="stock" class="form-label fw-semibold">Stock</label>
+                            <input type="number" class="form-control" name="stock" id="stock" min="0" max="2147483647"
+                                   step="1" required placeholder="Ej. 25" value="{{ datos.get('stock', '') }}">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="imagen" class="form-label fw-semibold">Imagen del helado</label>
+                        <input type="file" class="form-control" name="imagen" id="imagen"
+                               accept="image/jpeg,image/png,image/webp" aria-describedby="imagen-ayuda" required>
+                        <div id="imagen-ayuda" class="form-text">Formatos permitidos: JPG, PNG o WebP.</div>
+                    </div>
+
+                    <fieldset class="mb-4">
+                        <legend class="col-form-label fw-semibold pt-0">Disponibilidad</legend>
+                        <div class="d-flex flex-column flex-sm-row gap-2">
+                            <input type="radio" class="btn-check" name="disponible" id="disp_si" value="1" required
+                                   {% if datos.get('disponible', '1') == '1' %}checked{% endif %}>
+                            <label class="btn btn-outline-success flex-fill" for="disp_si">Disponible</label>
+                            <input type="radio" class="btn-check" name="disponible" id="disp_no" value="0"
+                                   {% if datos.get('disponible') == '0' %}checked{% endif %}>
+                            <label class="btn btn-outline-secondary flex-fill" for="disp_no">No disponible</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 border-top pt-3">
+                        <a href="{{ url_for('consulta.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary px-4">Guardar helado</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </main>
 </body>
 </html>

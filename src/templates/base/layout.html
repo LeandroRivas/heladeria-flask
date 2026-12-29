@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Gestión de helados{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bs5/css/bootstrap.min.css') }}">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container gap-2">
+            <a class="navbar-brand" href="{{ url_for('consulta.index') }}">Gestión de helados</a>
+            {% block navegacion %}
+            <a class="btn btn-outline-light btn-sm" href="{{ url_for('consulta.index') }}">Volver al listado</a>
+            {% endblock %}
+        </div>
+    </nav>
+
+    {% block contenido %}{% endblock %}
+
+    <script src="{{ url_for('static', filename='css/bs5/js/bootstrap.bundle.min.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

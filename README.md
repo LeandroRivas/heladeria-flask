@@ -1,15 +1,16 @@
 # Heladería Flask — actividad ACT-008
 
-Avance del integrante 1 del proyecto de Fundamentos de Ingeniería de Software. Se sigue la práctica de gestión de helados del tema 25 (Python + Flask + MySQL). Este código fue preparado con asistencia de IA; cada integrante debe entenderlo, verificarlo y realizar sus aportes reales.
+Proyecto colaborativo de Fundamentos de Ingeniería de Software. Se sigue la práctica de gestión de helados del tema 25 (Python + Flask + MySQL). Este código fue preparado con asistencia de IA; cada integrante debe entenderlo, verificarlo y realizar sus aportes reales.
 
-## Alcance de esta parte
+## Alcance
 
 - Configuración de Flask y conexión a MySQL.
 - Creación del esquema SQL de la heladería.
 - Consulta de helados registrados.
 - Registro de helados con validaciones y carga de imágenes.
 
-Pendiente para el integrante 2: edición, eliminación, plantilla común `base/layout.html`, Bootstrap, CSS y JavaScript de confirmación de eliminación. La interfaz de este avance es funcional y básica; aún no es el diseño final.
+- Edición y eliminación de helados con confirmación.
+- Plantilla común, Bootstrap 5.3.3 local y selector de presentación.
 
 ## Estructura
 
@@ -18,6 +19,7 @@ heladeria-flask/
 ├── .gitignore
 ├── requirements.txt
 ├── README.md
+├── app.py
 ├── src/
 │   ├── .env.example
 │   ├── app.py
@@ -27,11 +29,21 @@ heladeria-flask/
 │   ├── logica/
 │   │   ├── __init__.py
 │   │   ├── index.py
-│   │   └── crear.py
+│   │   ├── crear.py
+│   │   ├── editar.py
+│   │   └── eliminar.py
 │   ├── templates/
 │   │   ├── index.html
-│   │   └── crear.html
+│   │   ├── crear.html
+│   │   ├── editar.html
+│   │   └── base/
+│   │       └── layout.html
 │   └── static/
+│       ├── css/
+│       │   └── bs5/
+│       │       ├── LICENSE
+│       │       ├── css/bootstrap.min.css
+│       │       └── js/bootstrap.bundle.min.js
 │       └── upload/
 └── tests/
     └── test_registro_consulta.py
@@ -56,10 +68,10 @@ Si el comando `py` no existe, utiliza `python` en su lugar. El uso directo del e
 ```sql
 CREATE USER IF NOT EXISTS 'heladeria_app'@'localhost'
   IDENTIFIED BY 'REEMPLAZA_POR_TU_CONTRASENA';
-GRANT SELECT, INSERT ON heladeria.helados TO 'heladeria_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON heladeria.helados TO 'heladeria_app'@'localhost';
 ```
 
-Si el usuario ya existe, utiliza la contraseña con la que fue creado. No compartas la contraseña en Git. Para integrar la edición y eliminación, el integrante encargado tendrá que ampliar los permisos de su usuario local con UPDATE y DELETE.
+Si el usuario ya existe, utiliza la contraseña con la que fue creado. No compartas la contraseña en Git. Los permisos UPDATE y DELETE son necesarios para editar y eliminar.
 
 5. Crea el archivo de configuración local:
 
@@ -69,11 +81,14 @@ Copy-Item src/.env.example src/.env
 
 Abre `src/.env` y escribe la contraseña que elegiste. Si tu configuración MySQL es distinta, modifica también servidor, usuario o base de datos.
 
-6. Inicia la aplicación:
+6. Inicia la aplicación desde la raíz:
 
 ```powershell
-.\dependencias\Scripts\python.exe src/app.py
+.\dependencias\Scripts\Activate.ps1
+python app.py
 ```
+
+Si prefieres no activar el entorno virtual, usa `.\dependencias\Scripts\python.exe app.py`. Bootstrap se sirve desde los archivos locales, sin depender de internet.
 
 Abre http://127.0.0.1:5000/ en tu navegador. Detén el servidor con Ctrl+C. El servidor de Flask es de desarrollo local, no un servicio de producción.
 
@@ -104,37 +119,24 @@ Las pruebas utilizan una conexión simulada para verificar las rutas, los datos 
 
 ## Qué explica cada archivo
 
-- `app.py`: crea la aplicación Flask, configura MySQL mediante variables de entorno y registra las rutas.
+- `app.py` (raíz): inicia la aplicación con `python app.py`.
+- `src/app.py`: crea la aplicación Flask, configura MySQL mediante variables de entorno y registra las rutas.
 - `conexion.py`: crea una instancia MySQL compartida por los módulos.
 - `bd.sql`: crea la base de datos y la tabla helados.
 - `index.py`: ejecuta SELECT y envía los resultados a index.html.
 - `crear.py`: recibe el formulario, valida los campos, guarda la imagen y ejecuta INSERT con siete parámetros.
 - `index.html`: muestra los datos de los helados mediante Jinja.
 - `crear.html`: muestra el formulario y envía texto e imágenes con multipart/form-data.
+- `editar.py` y `eliminar.py`: actualizan y eliminan registros.
+- `templates/base/layout.html`: define la estructura HTML y los recursos compartidos.
+- `index.html`: contiene también el JavaScript del modal de eliminación. La separación a `acciones.js` queda pendiente.
+- `static/css/bs5/`: contiene Bootstrap 5.3.3 y su licencia MIT.
 
-## Integración con el integrante 2
+## Trabajo en equipo
 
-La estructura utiliza Blueprints de Flask (conjuntos de rutas) para evitar importaciones circulares. El compañero puede implementar `logica/editar.py` y `logica/eliminar.py` importando `mysql` desde `conexion`, crear sus Blueprints y registrarlos en `crear_app()` de app.py después de registro y consulta.
+El integrante 1 implementó la consulta y el registro. El integrante 2 implementó la edición, la eliminación con modal de confirmación y el diseño Bootstrap. Los aportes se integraron mediante el Pull Request #1. Los commits anteriores se conservan en el historial de GitHub.
 
-Las rutas sugeridas para su parte son GET y POST en `/editar/<int:id>`, y POST en `/eliminar/<int:id>`. La eliminación debe usar un formulario POST (no un enlace GET que modifica datos).
-
-Las plantillas actuales son HTML básico e independiente. Al crear `templates/base/layout.html`, el compañero puede adaptarlas usando `extends` y los bloques de Jinja, conservando los nombres de los campos y las rutas.
-
-Para colaborar, el compañero puede entrar al repositorio, clonarlo y crear su rama con:
-
-```bash
-git switch -c editar-eliminar
-```
-
-Después de desarrollar y probar realmente sus cambios:
-
-```bash
-git add .
-git commit -m "Implementar edición de helados"
-git push -u origin editar-eliminar
-```
-
-Finalmente, pueden revisar su Pull Request e integrarlo en main. No suban `.env`, el entorno virtual ni imágenes de prueba locales. No atribuyan a la otra persona commits que no hizo.
+Para descargar los cambios, ejecuta `git pull origin main`. No subas `.env`, el entorno virtual ni imágenes de prueba locales.
 
 ## Cambios respecto al ejemplo de clase
 

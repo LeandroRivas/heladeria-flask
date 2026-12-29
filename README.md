@@ -10,7 +10,7 @@ Proyecto colaborativo de Fundamentos de Ingeniería de Software. Se sigue la pr�
 - Registro de helados con validaciones y carga de imágenes.
 
 - Edición y eliminación de helados con confirmación.
-- Plantilla común, Bootstrap 5.3.3 local y selector de presentación.
+- Plantilla común, Bootstrap 5.3.3 local, selector de presentación y JavaScript separado.
 
 ## Estructura
 
@@ -44,6 +44,8 @@ heladeria-flask/
 │       │       ├── LICENSE
 │       │       ├── css/bootstrap.min.css
 │       │       └── js/bootstrap.bundle.min.js
+│       ├── js/
+│       │   └── acciones.js
 │       └── upload/
 └── tests/
     └── test_registro_consulta.py
@@ -129,7 +131,7 @@ Las pruebas utilizan una conexión simulada para verificar las rutas, los datos 
 - `crear.html`: muestra el formulario y envía texto e imágenes con multipart/form-data.
 - `editar.py` y `eliminar.py`: actualizan y eliminan registros.
 - `templates/base/layout.html`: define la estructura HTML y los recursos compartidos.
-- `index.html`: contiene también el JavaScript del modal de eliminación. La separación a `acciones.js` queda pendiente.
+- `static/js/acciones.js`: gestiona el modal de eliminación, muestra el nombre del helado seleccionado y asigna la URL al formulario de confirmación.
 - `static/css/bs5/`: contiene Bootstrap 5.3.3 y su licencia MIT.
 
 ## Trabajo en equipo
